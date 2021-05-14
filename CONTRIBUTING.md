@@ -9,7 +9,7 @@ Contributions are welcome via MR (Merge Requests). You don't need to request pro
 - you will need python 3.6+
 - ([MSYS2](https://github.com/valtron/llvm-stuff/wiki/Set-up-Windows-dev-environment-with-MSYS2) env recommended for Windows users)
 - `cd` into `msn-server`
-- install dependencies: `python -m pip install -r requirements.txt`
+- install dependencies: `python -m pip install -r requirements.txt`; if you get `No module named pip`, you need to install the PIP module: on Ubuntu 20.04, `apt-get install python3-pip`
 - create `settings_local.py` and set debug options and local target host:
 	```
 	DEBUG = True
