@@ -1,0 +1,33 @@
+services:
+  escargot-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: escargot-server
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${MSNP_NS_PORT:-1863}:1863"
+      - "${MSNP_SB_PORT:-1864}:1864"
+      - "${SYSBOARD_PORT:-4308}:4308"
+    environment:
+      TARGET_HOST: ${TARGET_HOST:-127.0.0.1}
+      LOGIN_HOST: ${LOGIN_HOST:-127.0.0.1}
+      STORAGE_HOST: ${STORAGE_HOST:-127.0.0.1}
+      SYSBOARD_PASS: ${SYSBOARD_PASS:-root}
+      SITE_LINK_PASSWORD: ${SITE_LINK_PASSWORD:-password}
+      SEED_DUMMYDATA: ${SEED_DUMMYDATA:-true}
+      ENABLE_FRONT_MSN: ${ENABLE_FRONT_MSN:-true}
+      ENABLE_FRONT_YMSG: ${ENABLE_FRONT_YMSG:-false}
+      ENABLE_FRONT_IRC: ${ENABLE_FRONT_IRC:-false}
+      ENABLE_FRONT_API: ${ENABLE_FRONT_API:-false}
+      ENABLE_FRONT_BOT: ${ENABLE_FRONT_BOT:-false}
+      ENABLE_S2S: ${ENABLE_S2S:-false}
+    volumes:
+      - escargot-data:/app/data
+      - escargot-devtls:/app/.devtls_cache
+    restart: unless-stopped
+
+volumes:
+  escargot-data:
+  escargot-devtls:

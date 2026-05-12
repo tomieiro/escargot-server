@@ -1,6 +1,7 @@
 lxml
-aiohttp
-sqlalchemy
+aiohttp<4
+sqlalchemy<1.4
+alembic<1.8
 pytest
 jinja2
 pillow
@@ -10,6 +11,7 @@ funcli
 git+https://gitlab.com/valtron/sqlaltery.git@v0.1.0
 git+https://gitlab.com/valtron/devtls.git@0.3.0
 pytz
+python-dateutil
 cryptography
 mypy
 pylint
